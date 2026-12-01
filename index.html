@@ -225,8 +225,26 @@
     .q-number { font-size: 13px; color: #00f0ff; font-weight: bold; margin-bottom: 8px; }
     .q-title { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.45; margin-bottom: 10px; }
 
+    /* CANVAS PARANADA KUNCI G UNTUK SOAL TEBAK NAMA NADA */
+    .staff-canvas-box {
+      display: none;
+      width: 100%;
+      background: #120e20;
+      border: 2px solid #00f0ff;
+      border-radius: 12px;
+      margin: 0 auto 12px auto;
+      padding: 6px;
+      box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.15);
+    }
+    #noteStaffCanvas {
+      width: 100%;
+      height: 165px;
+      display: block;
+    }
+
     .q-image { display: none; max-width: 100%; border-radius: 12px; margin: 0 auto 12px auto; border: 2px solid #00f0ff; }
-    .play-audio-btn { background: linear-gradient(135deg, #ff007f, #7928ca); color: #fff; border: 2px solid #ffe600; padding: 12px 18px; border-radius: 25px; font-size: 14px; font-weight: 900; cursor: pointer; width: 100%; margin-bottom: 10px; display: none; align-items: center; justify-content: center; gap: 8px; }
+    .play-audio-btn { background: linear-gradient(135deg, #ff007f, #7928ca); color: #fff; border: 2px solid #ffe600; padding: 12px 18px; border-radius: 25px; font-size: 14px; font-weight: 900; cursor: pointer; width: 100%; margin-bottom: 10px; display: none; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 12px rgba(255, 0, 127, 0.4); }
+    .play-audio-btn:active { transform: scale(0.98); }
 
     /* OPTIONS CARDS (TANPA HURUF A B C D) */
     .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%; }
@@ -338,8 +356,13 @@
     <div class="question-card">
       <div class="q-number" id="q-number">SOAL 1 / 50</div>
 
+      <!-- PARANADA KUNCI G UNTUK SOAL TEBAK NADA (NO. 5 & 11) -->
+      <div class="staff-canvas-box" id="staff-box">
+        <canvas id="noteStaffCanvas"></canvas>
+      </div>
+
       <img id="q-image" class="q-image" src="" alt="Gambar Soal">
-      <button type="button" class="play-audio-btn" id="audio-btn" onclick="playQuestionAudio()">🔊 PUTAR AUDIO SOAL</button>
+      <button type="button" class="play-audio-btn" id="audio-btn" onclick="playCurrentSound()">🔊 PUTAR AUDIO SOAL</button>
 
       <div class="q-title" id="q-title">Memuat soal...</div>
     </div>
@@ -376,6 +399,270 @@
     // TIMER 60 MENIT (3600 DETIK)
     let remainingSeconds = 60 * 60;
     let timerInterval = null;
+
+    // WEB AUDIO API CHROME (UNTUK SOAL TEBAK NADA & TEBAK KETUKAN)
+    let audioCtx = null;
+    let activeOscillators = [];
+    let activeTimers = [];
+
+    function initWebAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function stopWebAudio() {
+      activeOscillators.forEach(osc => {
+        try { osc.stop(); osc.disconnect(); } catch (e) {}
+      });
+      activeOscillators = [];
+      activeTimers.forEach(t => clearTimeout(t));
+      activeTimers = [];
+    }
+
+    // DATA NADA KUNCI G (SESUAI NAMANADA.HTML)
+    const STAFF_NOTES_DATA = [
+      { id: "C4", label: "C (Do)", freq: 261.63, indexFromBottomLine: -2 },
+      { id: "D4", label: "D (Re)", freq: 293.66, indexFromBottomLine: -1 },
+      { id: "E4", label: "E (Mi)", freq: 329.63, indexFromBottomLine: 0 },
+      { id: "F4", label: "F (Fa)", freq: 349.23, indexFromBottomLine: 1 },
+      { id: "G4", label: "G (Sol)", freq: 392.00, indexFromBottomLine: 2 },
+      { id: "A4", label: "A (La)", freq: 440.00, indexFromBottomLine: 3 },
+      { id: "B4", label: "B (Si)", freq: 493.88, indexFromBottomLine: 4 },
+      { id: "C5", label: "C (Do)", freq: 523.25, indexFromBottomLine: 5 },
+      { id: "D5", label: "D (Re)", freq: 587.33, indexFromBottomLine: 6 },
+      { id: "E5", label: "E (Mi)", freq: 659.25, indexFromBottomLine: 7 },
+      { id: "F5", label: "F (Fa)", freq: 698.46, indexFromBottomLine: 8 },
+      { id: "G5", label: "G (Sol)", freq: 783.99, indexFromBottomLine: 9 }
+    ];
+
+    const ALL_NOTE_LABELS = ["C (Do)", "D (Re)", "E (Mi)", "F (Fa)", "G (Sol)", "A (La)", "B (Si)"];
+
+    // DATA POLA KETUKAN ACAK UNTUK SOAL NO. 15 & 18
+    const RHYTHM_PATTERNS = [
+      {
+        id: "not_2_ketuk",
+        label: "1 buah not 2 ketuk (bunyi panjang 2 hitungan)",
+        notes: [{ beatStart: 0, durationBeats: 2, freq: 392.00 }] // G4 selama 2 ketuk
+      },
+      {
+        id: "not_1_ketuk_2x",
+        label: "2 buah not 1 ketuk (bunyi 1 ketukan sebanyak 2 kali)",
+        notes: [
+          { beatStart: 0, durationBeats: 1, freq: 392.00 },
+          { beatStart: 1, durationBeats: 1, freq: 440.00 }
+        ]
+      },
+      {
+        id: "not_4_ketuk",
+        label: "1 buah not 4 ketuk (bunyi panjang penuh 4 hitungan)",
+        notes: [{ beatStart: 0, durationBeats: 4, freq: 329.63 }] // E4 selama 4 ketuk
+      },
+      {
+        id: "not_1_ketuk_4x",
+        label: "4 buah not 1 ketuk (bunyi 1 ketukan sebanyak 4 kali)",
+        notes: [
+          { beatStart: 0, durationBeats: 1, freq: 261.63 },
+          { beatStart: 1, durationBeats: 1, freq: 293.66 },
+          { beatStart: 2, durationBeats: 1, freq: 329.63 },
+          { beatStart: 3, durationBeats: 1, freq: 392.00 }
+        ]
+      }
+    ];
+
+    function buildRandomNoteQuestion() {
+      const chosenNote = STAFF_NOTES_DATA[Math.floor(Math.random() * STAFF_NOTES_DATA.length)];
+      const distractors = ALL_NOTE_LABELS
+        .filter(lbl => lbl !== chosenNote.label)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      return {
+        type: "note_reading",
+        noteData: chosenNote,
+        question: "Perhatikan posisi not pada garis/spasi paranada Kunci G di atas! Nama nada yang ditunjukkan adalah...",
+        options: [chosenNote.label, ...distractors],
+        answer: chosenNote.label
+      };
+    }
+
+    function buildRandomRhythmQuestion() {
+      const chosenRhythm = RHYTHM_PATTERNS[Math.floor(Math.random() * RHYTHM_PATTERNS.length)];
+      const allLabels = RHYTHM_PATTERNS.map(r => r.label);
+      return {
+        type: "rhythm_ear",
+        rhythmData: chosenRhythm,
+        question: "Dengarkan bunyi ketukan berikut dengan saksama! Pola nilai not yang baru saja dibunyikan adalah...",
+        options: allLabels,
+        answer: chosenRhythm.label
+      };
+    }
+
+    function playToneOnce(freq, durationSec = 0.85, delaySec = 0) {
+      initWebAudio();
+      if (!audioCtx) return;
+      const startTime = audioCtx.currentTime + delaySec;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(0.35, startTime + 0.04);
+      gain.gain.setValueAtTime(0.32, startTime + Math.max(0.05, durationSec - 0.08));
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + durationSec);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + durationSec + 0.02);
+      activeOscillators.push(osc);
+    }
+
+    function playMetronomeClick(delaySec, isAccent = false) {
+      initWebAudio();
+      if (!audioCtx) return;
+      const startTime = audioCtx.currentTime + delaySec;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(isAccent ? 1100 : 800, startTime);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(0.14, startTime + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.05);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.06);
+      activeOscillators.push(osc);
+    }
+
+    function playRhythmPattern(rhythmData) {
+      stopWebAudio();
+      initWebAudio();
+      const beatSec = 0.65; // Tempo ~92 BPM agar jelas didengar
+      const totalBeats = rhythmData.id.includes("4") ? 4 : 2;
+
+      // Bunyikan klik metronom lembut tiap ketukan sebagai patokan
+      for (let b = 0; b < totalBeats; b++) {
+        playMetronomeClick(b * beatSec, b === 0);
+      }
+
+      // Bunyikan not sesuai panjang ketukannya
+      rhythmData.notes.forEach(n => {
+        const startSec = n.beatStart * beatSec;
+        const durSec = (n.durationBeats * beatSec) - 0.07;
+        playToneOnce(n.freq, durSec, startSec);
+      });
+    }
+
+    // GAMBAR PARANADA KUNCI G STANDAR INTERNASIONAL (DARI NAMANADA.HTML)
+    function drawTrebleClef(ctx, x, lineSpacing, line1Y) {
+      ctx.save();
+      ctx.strokeStyle = "#ff007f";
+      ctx.fillStyle = "#ff007f";
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      const line2Y = line1Y - lineSpacing; // Garis G (Garis 2)
+      const line4Y = line1Y - (lineSpacing * 3);
+
+      ctx.beginPath();
+      ctx.arc(x + 16, line2Y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.moveTo(x + 16, line2Y);
+      ctx.bezierCurveTo(x + 28, line2Y - 14, x + 20, line1Y, x + 11, line1Y - (lineSpacing * 0.5));
+      ctx.bezierCurveTo(x + 2, line1Y - lineSpacing, x + 4, line2Y - 16, x + 15, line4Y);
+      ctx.bezierCurveTo(x + 26, line1Y - (lineSpacing * 4.8), x + 16, line1Y - (lineSpacing * 6.2), x + 12, line1Y - (lineSpacing * 5.2));
+      ctx.bezierCurveTo(x + 8, line1Y - (lineSpacing * 4.2), x + 11, line1Y + lineSpacing, x + 11, line1Y + (lineSpacing * 1.5));
+      ctx.arc(x + 6, line1Y + (lineSpacing * 1.5), 5, 0, Math.PI, false);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(x + 6, line1Y + (lineSpacing * 1.5), 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderStaffNoteCanvas(noteData) {
+      const canvas = document.getElementById("noteStaffCanvas");
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width > 0 ? rect.width : 320;
+      const height = 165;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const lineSpacing = 16;
+      const centerY = height / 2 + 6;
+      const line1Y = centerY + (lineSpacing * 2); // Garis 1 paling bawah (E4)
+
+      // 5 Garis Paranada
+      ctx.strokeStyle = "#ffe600";
+      ctx.lineWidth = 1.8;
+      for (let i = 0; i < 5; i++) {
+        const y = line1Y - (i * lineSpacing);
+        ctx.beginPath();
+        ctx.moveTo(16, y);
+        ctx.lineTo(width - 16, y);
+        ctx.stroke();
+      }
+
+      // Kunci G di sisi kiri
+      drawTrebleClef(ctx, 22, lineSpacing, line1Y);
+
+      // Posisi Not di tengah paranada
+      const noteX = width * 0.56;
+      const noteY = line1Y - (noteData.indexFromBottomLine * (lineSpacing / 2));
+
+      // Garis Bantu (Ledger Line) khusus C4
+      if (noteData.id === "C4") {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(noteX - 18, noteY);
+        ctx.lineTo(noteX + 18, noteY);
+        ctx.stroke();
+      }
+
+      // Kepala Not
+      ctx.strokeStyle = "#00f0ff";
+      ctx.fillStyle = "#00f0ff";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(noteX, noteY, 9.5, 7.2, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tangkai Not (ke bawah jika >= B4, ke atas jika < B4)
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      if (noteData.indexFromBottomLine >= 4) {
+        ctx.moveTo(noteX - 8.5, noteY + 2);
+        ctx.lineTo(noteX - 8.5, noteY + 34);
+      } else {
+        ctx.moveTo(noteX + 8.5, noteY - 2);
+        ctx.lineTo(noteX + 8.5, noteY - 34);
+      }
+      ctx.stroke();
+    }
 
     // PENGATURAN MUSIK BUMPER COVER
     let bumperAutoTriggered = false;
@@ -432,8 +719,9 @@
       } catch (err) {}
     }
 
-    // DAFTAR 50 SOAL LENGKAP
-    const ALL_QUESTIONS = [
+    // DAFTAR 50 SOAL LENGKAP (NO. 5 & 11 MENJADI TEBAK NADA PARANADA; NO. 15 & 18 MENJADI TEBAK KETUKAN ACAK)
+    const BASE_QUESTIONS = [
+      // 1
       {
         "type": "text",
         "question": "Penggunaan metronome pada komputer saat latihan bertujuan utama untuk...",
@@ -445,6 +733,7 @@
         ],
         "answer": "Menjaga ketepatan dan konsistensi tempo"
       },
+      // 2
       {
         "type": "text",
         "question": "Saat menyanyikan lagu Mars SMPN Binaan Khusus Kota Dumai, kelompok paduan suara kelas 7.9 terdengar kompak dan nadanya tepat, tetapi pendengar di barisan belakang kesulitan memahami makna syair yang dinyanyikan. Berdasarkan teknik vokal, kesalahan utama yang dilakukan kelompok tersebut adalah...",
@@ -456,6 +745,7 @@
         ],
         "answer": "Lemahnya penguasaan artikulasi"
       },
+      // 3
       {
         "type": "text",
         "question": "Penghitungan angka \"1, 2, 3, 4\" yang dinyanyikan secara keras bertujuan untuk...",
@@ -467,6 +757,7 @@
         ],
         "answer": "Membantu siswa merasakan ketukan (beat) secara pasti"
       },
+      // 4
       {
         "type": "text",
         "question": "Istilah BPM dalam pengaturan tempo musik merupakan singkatan dari...",
@@ -478,17 +769,11 @@
         ],
         "answer": "Beat Per Minute"
       },
+      // 5 -> DIUBAH MENJADI TEBAK NAMA NADA PARANADA KUNCI G (KONSEP NAMANADA.HTML)
       {
-        "type": "text",
-        "question": "Ketika tepuk tangan dilakukan pada setiap suku kata nama sesuai beat metronom, kegiatan tersebut melatih...",
-        "options": [
-          "Ketangkasan bermain angklung",
-          "Harmoni vokal",
-          "Artikulasi nada",
-          "Sensitivitas ritme dan tempo"
-        ],
-        "answer": "Sensitivitas ritme dan tempo"
+        "type": "dynamic_note"
       },
+      // 6
       {
         "type": "text",
         "question": "Jika nama seorang siswa adalah \"Anara\", maka jumlah tepukan tangan yang dilakukan sesuai beat adalah...",
@@ -500,6 +785,7 @@
         ],
         "answer": "3 tepukan"
       },
+      // 7
       {
         "type": "audio",
         "audioFile": "soal7.mp3",
@@ -512,6 +798,7 @@
         ],
         "answer": "4 birama"
       },
+      // 8
       {
         "type": "text",
         "question": "Sebuah partitur lagu menggunakan tanda birama 4/4. Pada birama ketiga tertulis satu buah not 2 ketuk diikuti dua buah not setengah ketuk. Agar birama tersebut memenuhi aturan jumlah ketukan 4/4 secara utuh, simbol notasi yang harus ditambahkan di akhir birama adalah...",
@@ -523,6 +810,7 @@
         ],
         "answer": "tanda diam 1 ketuk"
       },
+      // 9
       {
         "type": "text",
         "question": "Sebuah partitur lagu menggunakan tanda birama 4/4. Pada birama kedua tertulis satu buah not setengah (2 ketuk) diikuti satu buah not seperempat (1 ketuk). Agar birama tersebut memenuhi aturan jumlah ketukan 4/4 secara utuh, simbol notasi yang harus ditambahkan di akhir birama adalah...",
@@ -534,6 +822,7 @@
         ],
         "answer": "Satu buah not seperempat (1 ketuk) atau tanda diam seperempat"
       },
+      // 10
       {
         "type": "text",
         "question": "Semerbak mewangi di kota Dumai, kelanjutan lirik Mars SMPN Binaan Khusus Kota Dumai adalah...",
@@ -545,17 +834,11 @@
         ],
         "answer": "Mengharumkan nama bangsa Indonesia"
       },
+      // 11 -> DIUBAH MENJADI TEBAK NAMA NADA PARANADA KUNCI G (KONSEP NAMANADA.HTML)
       {
-        "type": "text",
-        "question": "Kegiatan tepuk tangan ke arah depan, kiri, kanan, dan atas melatih keterampilan...",
-        "options": [
-          "Peningkatan jangkauan nada",
-          "Penguasaan instrumen terompet",
-          "Teknik pernapasan diafragma",
-          "Koordinasi motorik dan kepekaan ritmis"
-        ],
-        "answer": "Koordinasi motorik dan kepekaan ritmis"
+        "type": "dynamic_note"
       },
+      // 12
       {
         "type": "text",
         "question": "Dari notasi musik atau secara pendengaran lagu. Indonesia Raya, pada lirik Indonesia tanah airku, \"NAH\" berada dihitungan ...",
@@ -567,6 +850,7 @@
         ],
         "answer": "keempat"
       },
+      // 13
       {
         "type": "text",
         "question": "Aktivitas berdiri, mengangkat kaki kanan, mengangkat kaki kiri, lalu menghadap kanan dan kiri bermanfaat untuk...",
@@ -578,6 +862,7 @@
         ],
         "answer": "Menyelaraskan gerak tubuh dengan ketukan tempo"
       },
+      // 14
       {
         "type": "text",
         "question": "Penggunaan gerak anggota tubuh untuk menghasilkan ritme musik disebut...",
@@ -589,17 +874,11 @@
         ],
         "answer": "Body percussion"
       },
+      // 15 -> DIUBAH MENJADI MENDENGARKAN NOT 2 KETUK / 1 KETUKAN 2X (ACAK BUNYI CHROME)
       {
-        "type": "text",
-        "question": "Gerakan tubuh yang tidak sesuai dengan ketukan metronom menunjukkan bahwa murid...",
-        "options": [
-          "Belum menjaga konsistensi tempo",
-          "Memiliki nada vokal yang bagus",
-          "Sudah menguasai akor C Mayor",
-          "Sangat mahir bermain drum"
-        ],
-        "answer": "Belum menjaga konsistensi tempo"
+        "type": "dynamic_rhythm"
       },
+      // 16
       {
         "type": "text",
         "question": "Pada simulasi drumset, anggota tubuh yang dimainkan bersamaan pada hitungan 1 dan 3 adalah...",
@@ -611,6 +890,7 @@
         ],
         "answer": "Kaki kanan dan tangan kanan"
       },
+      // 17
       {
         "type": "text",
         "question": "Anggota tubuh yang dimainkan bersamaan pada hitungan 2 dan 4 pada simulasi main drum set adalah...",
@@ -622,17 +902,11 @@
         ],
         "answer": "Tangan kanan dan tangan kiri"
       },
+      // 18 -> DIUBAH MENJADI MENDENGARKAN NOT 2 KETUK / 1 KETUKAN 2X (ACAK BUNYI CHROME)
       {
-        "type": "text",
-        "question": "Kaki kanan pada simulasi drum set mengimitasi peran instrumen drum berupa...",
-        "options": [
-          "Tom-tom",
-          "Hi-hat/Cymbal",
-          "Bass drum",
-          "Snare drum"
-        ],
-        "answer": "Bass drum"
+        "type": "dynamic_rhythm"
       },
+      // 19
       {
         "type": "text",
         "question": "Peran utama drumset dalam lagu ansambel seperti \"Ibu Kita Kartini\" adalah...",
@@ -644,6 +918,7 @@
         ],
         "answer": "Menjaga tempo dan memberikan fondasi ritmik"
       },
+      // 20
       {
         "type": "text",
         "question": "Pengertian dari musik Minus One adalah...",
@@ -655,6 +930,7 @@
         ],
         "answer": "Musik pengiring tanpa jalur vokal utama"
       },
+      // 21
       {
         "type": "text",
         "question": "Lagu \"Ibu Kita Kartini\" diciptakan oleh...",
@@ -666,6 +942,7 @@
         ],
         "answer": "W.R. Soepratman"
       },
+      // 22
       {
         "type": "text",
         "question": "Dalam latihan ansambel pianika 4 kelompok, Kelompok 1 bertugas membunyikan akor C Mayor secara serentak pada birama pertama. Namun, bunyi yang terdengar terasa sumbang dan janggal karena Andi menekan tuts C, Budi menekan tuts F, dan Citra menekan tuts G. Perbaikan nada yang harus dilakukan agar membentuk akor C Mayor yang selaras adalah...",
@@ -677,6 +954,7 @@
         ],
         "answer": "Budi harus memindahkan jarinya dari tuts F ke tuts E"
       },
+      // 23
       {
         "type": "text",
         "question": "Dalam latihan ansambel pianika 4 kelompok, Kelompok 2 bertugas membunyikan akor F Mayor secara serentak pada birama kedua. Namun, bunyi yang terdengar terasa sumbang dan janggal karena Andi menekan tuts C, Budi menekan tuts F, dan Citra menekan tuts G. Perbaikan nada yang harus dilakukan agar membentuk akor F Mayor yang selaras adalah...",
@@ -688,6 +966,7 @@
         ],
         "answer": "Citra Menekan tuts pianika nada A"
       },
+      // 24
       {
         "type": "text",
         "question": "Dalam latihan ansambel pianika 4 kelompok, Kelompok 3 bertugas membunyikan akor G Mayor secara serentak pada birama kedua. Namun, bunyi yang terdengar terasa sumbang dan janggal karena Andi menekan tuts B, Budi menekan tuts A, dan Citra menekan tuts G. Perbaikan nada yang harus dilakukan agar membentuk akor G Mayor yang selaras adalah...",
@@ -699,6 +978,7 @@
         ],
         "answer": "Budi menekan nada D"
       },
+      // 25
       {
         "type": "audio",
         "audioFile": "soal7.mp3",
@@ -711,6 +991,7 @@
         ],
         "answer": "1"
       },
+      // 26
       {
         "type": "text",
         "question": "Berdasarkan jenisnya, instrumen musik Angklung dimainkan dengan cara...",
@@ -722,6 +1003,7 @@
         ],
         "answer": "Digetarkan"
       },
+      // 27
       {
         "type": "text",
         "question": "Secara umum, pengertian musik adalah...",
@@ -733,6 +1015,7 @@
         ],
         "answer": "Kumpulan suara atau bunyi yang diatur sedemikian rupa sehingga memiliki irama, lagu, dan keharmonisan"
       },
+      // 28
       {
         "type": "text",
         "question": "Rangkaian dari sejumlah nada atau bunyi berdasarkan tinggi rendahnya yang teratur disebut...",
@@ -744,6 +1027,7 @@
         ],
         "answer": "Melodi"
       },
+      // 29
       {
         "type": "text",
         "question": "Unsur dasar musik yang mengatur panjang pendeknya bunyi dan alur ketukan waktu adalah...",
@@ -755,6 +1039,7 @@
         ],
         "answer": "Ritme"
       },
+      // 30
       {
         "type": "text",
         "question": "Bunyi gabungan dua nada atau lebih yang dibunyikan secara bersamaan sehingga terdengar selaras disebut...",
@@ -766,6 +1051,7 @@
         ],
         "answer": "Akor"
       },
+      // 31
       {
         "type": "text",
         "question": "Keras lembutnya suara yang dinyanyikan atau dimainkan dalam sebuah musik dinamakan...",
@@ -777,6 +1063,7 @@
         ],
         "answer": "Dinamika"
       },
+      // 32
       {
         "type": "text",
         "question": "Kualitas atau warna bunyi yang membedakan satu instrumen dengan instrumen lainnya dinamakan...",
@@ -788,6 +1075,7 @@
         ],
         "answer": "Timbre"
       },
+      // 33
       {
         "type": "text",
         "question": "Alat musik yang berfungsi memainkan melodi utama dalam lagu dinamakan alat musik...",
@@ -799,6 +1087,7 @@
         ],
         "answer": "Melodis"
       },
+      // 34
       {
         "type": "text",
         "question": "Alat musik yang tidak memiliki nada tetap dan berfungsi menjaga ketukan/ritme dinamakan alat musik...",
@@ -810,6 +1099,7 @@
         ],
         "answer": "Ritmis"
       },
+      // 35
       {
         "type": "text",
         "question": "Saat teman sedang melakukan kesalahan saat bernyanyi atau bermain musik, sikap yang benar adalah...",
@@ -821,6 +1111,7 @@
         ],
         "answer": "Tidak mengejek dan memberikan semangat serta saran perbaikan"
       },
+      // 36
       {
         "type": "text",
         "question": "Sikap tubuh yang benar dan wajib dilakukan saat menyanyikan lagu kebangsaan Indonesia Raya adalah...",
@@ -832,6 +1123,7 @@
         ],
         "answer": "Berdiri tegak, khidmat, dan penuh rasa hormat"
       },
+      // 37
       {
         "type": "text",
         "question": "Teknik pernapasan yang paling baik digunakan dalam bernyanyi adalah pernapasan...",
@@ -843,6 +1135,7 @@
         ],
         "answer": "Diafragma"
       },
+      // 38
       {
         "type": "text",
         "question": "Kejelasan dalam mengucapkan kata demi kata pada lirik lagu disebut...",
@@ -854,6 +1147,7 @@
         ],
         "answer": "Artikulasi"
       },
+      // 39
       {
         "type": "text",
         "question": "Ketepatan penyanyi dalam menjangkau tinggi rendahnya nada (pitch) dinamakan...",
@@ -865,6 +1159,7 @@
         ],
         "answer": "Intonasi"
       },
+      // 40
       {
         "type": "text",
         "question": "Pencipta lagu Mars SMPN Binaan Khusus Kota Dumai dan tahun diciptakannya adalah...",
@@ -876,6 +1171,7 @@
         ],
         "answer": "Zulkarnaen, 2005"
       },
+      // 41
       {
         "type": "text",
         "question": "Bagian awal garis paranada pada partitur lagu \"Hymne Guru\" tidak memiliki tanda kres (#) maupun mol (b). Hal ini menunjukkan bahwa lagu dimainkan pada tangga nada natural, yaitu...",
@@ -887,6 +1183,7 @@
         ],
         "answer": "C Mayor (Do = C)"
       },
+      // 42
       {
         "type": "audio_options",
         "question": "Dengarkan keempat potongan lagu berikut! Manakah yang merupakan Lagu Wajib Nasional?",
@@ -898,6 +1195,7 @@
         ],
         "answer": "lagu_pilihan4.mp3"
       },
+      // 43
       {
         "type": "text",
         "question": "Partitur Lagu yang dimainkan di kelas musik, menggunakan tangga nada natural (C Mayor), maka hampir seluruh nada pokok melodi dimainkan pada pianika menggunakan...",
@@ -909,6 +1207,7 @@
         ],
         "answer": "Tuts-tuts putih (C - D - E - F - G - A - B)"
       },
+      // 44
       {
         "type": "text",
         "question": "Meskipun lagu dimainkan di tangga nada natural (C Mayor), pada birama pertama bagian intro tertulis tanda kromatis, sementara berupa nada \"AS\" dan \"DIS/ES\". Di atas tuts pianika, nada tersebut ditekan pada...",
@@ -920,6 +1219,7 @@
         ],
         "answer": "Tuts hitam (nada dinaikkan setengah laras)"
       },
+      // 45
       {
         "type": "text",
         "question": "Perhatikan baris melodi utama pada syair awal \"Ter-pu-ji-lah wa-hai eng-kau...\". Pada partitur tertulis tanda diam setengah (2 ketuk) di awal birama sebelum melodi masuk pada hitungan ke-...",
@@ -931,6 +1231,7 @@
         ],
         "answer": "3 (setelah 2 ketukan diam di awal birama)"
       },
+      // 46
       {
         "type": "text",
         "question": "Ketika siswa diminta memainkan not penuh (berbentuk bulat kosong tanpa tangkai) yang terlihat pada partitur pengiring dengan pianika, maka siswa harus meniup dan menahan tuts tersebut selama...",
@@ -942,6 +1243,7 @@
         ],
         "answer": "4 ketukan penuh dalam satu birama"
       },
+      // 47
       {
         "type": "text",
         "question": "Pada bagian akhir partitur (syair \"...pe-ngab-di-an-mu\") terdapat tanda aksidental sementara \"FIS\" (F#) pada Kelompok 1 dan 3. Cara penjarian yang tepat di pianika saat memainkan nada FIS adalah...",
@@ -953,6 +1255,7 @@
         ],
         "answer": "Menekan tuts hitam di sebelah kanan tuts putih F"
       },
+      // 48
       {
         "type": "text",
         "question": "Dalam bermain pianika secara ansambel mengikuti partitur 4 kelompok tersebut, jika kelompokmu mendapat bagian notasi huruf \"C - E - G\" pada birama yang sama, maka secara harmonis kalian sedang membentuk akor...",
@@ -964,6 +1267,7 @@
         ],
         "answer": "C Mayor"
       },
+      // 49
       {
         "type": "text",
         "question": "Agar bunyi pianika terdengar jelas, stabil, dan tidak terputus-putus saat memainkan not setengah (2 ketuk) maupun not penuh (4 ketuk) pada lagu Hymne Guru, teknik yang harus diterapkan adalah...",
@@ -975,6 +1279,7 @@
         ],
         "answer": "Meniup dengan aliran udara stabil"
       },
+      // 50
       {
         "type": "image",
         "imageFile": "soal50.jpg",
@@ -988,6 +1293,32 @@
         "answer": "posisi D"
       }
     ];
+
+    function generateExamQuestions() {
+      // Pastikan 2 soal tebak nada (no. 5 & 11) mendapat nada yang berbeda, dan 2 soal ketukan (no. 15 & 18) mendapat pola yang berbeda
+      let noteQ1 = buildRandomNoteQuestion();
+      let noteQ2 = buildRandomNoteQuestion();
+      while (noteQ2.noteData.id === noteQ1.noteData.id) {
+        noteQ2 = buildRandomNoteQuestion();
+      }
+
+      let rhythmQ1 = buildRandomRhythmQuestion();
+      let rhythmQ2 = buildRandomRhythmQuestion();
+      while (rhythmQ2.rhythmData.id === rhythmQ1.rhythmData.id) {
+        rhythmQ2 = buildRandomRhythmQuestion();
+      }
+
+      const notePool = [noteQ1, noteQ2];
+      const rhythmPool = [rhythmQ1, rhythmQ2];
+
+      const resolved = BASE_QUESTIONS.map(item => {
+        if (item.type === "dynamic_note") return notePool.shift();
+        if (item.type === "dynamic_rhythm") return rhythmPool.shift();
+        return item;
+      });
+
+      return resolved.sort(() => Math.random() - 0.5);
+    }
 
     // FUNGSI JAM DIGITAL HITUNG MUNDUR 60 MENIT
     function startCountdownTimer() {
@@ -1056,16 +1387,30 @@
       return "MYTHIC 🌟🔥";
     }
 
-    function playQuestionAudio() {
-      const player = document.getElementById("audio-player");
+    function playCurrentSound() {
       const currentQ = quizList[currentQuestionIdx];
-      if (player && currentQ && currentQ.audioFile) {
+      if (!currentQ) return;
+
+      if (currentQ.type === "note_reading" && currentQ.noteData) {
+        stopWebAudio();
+        playToneOnce(currentQ.noteData.freq, 0.9, 0);
+        return;
+      }
+
+      if (currentQ.type === "rhythm_ear" && currentQ.rhythmData) {
+        playRhythmPattern(currentQ.rhythmData);
+        return;
+      }
+
+      const player = document.getElementById("audio-player");
+      if (player && currentQ.audioFile) {
         player.src = currentQ.audioFile;
         player.play().catch(() => {});
       }
     }
 
     function playOptionAudio(fileName) {
+      stopWebAudio();
       const player = document.getElementById("audio-player");
       if (!player) return;
       player.pause();
@@ -1075,6 +1420,7 @@
     }
 
     function stopAllMedia() {
+      stopWebAudio();
       try {
         const player = document.getElementById("audio-player");
         if (player) {
@@ -1096,13 +1442,14 @@
           return;
         }
 
+        initWebAudio();
         stopBumperMusic();
 
         studentName = nameVal;
         studentClass = classVal;
         document.getElementById("display-student").innerText = studentName + " (" + studentClass + ")";
 
-        quizList = [...ALL_QUESTIONS].sort(() => Math.random() - 0.5);
+        quizList = generateExamQuestions();
 
         document.getElementById("start-screen").style.display = "none";
         document.getElementById("quiz-area").style.display = "flex";
@@ -1123,7 +1470,16 @@
       document.getElementById("q-number").innerText = "SOAL " + (currentQuestionIdx + 1) + " / " + quizList.length;
       document.getElementById("q-title").innerText = q.question;
 
-      // Cek Gambar di Soal
+      // 1. Cek Paranada Kunci G (Soal Tebak Nama Nada No. 5 & 11)
+      const staffBox = document.getElementById("staff-box");
+      if (q.type === "note_reading" && q.noteData) {
+        staffBox.style.display = "block";
+        renderStaffNoteCanvas(q.noteData);
+      } else {
+        staffBox.style.display = "none";
+      }
+
+      // 2. Cek Gambar di Soal
       const imgElem = document.getElementById("q-image");
       if (q.imageFile) {
         imgElem.src = q.imageFile;
@@ -1132,16 +1488,25 @@
         imgElem.style.display = "none";
       }
 
-      // Cek Audio di Soal
+      // 3. Cek Audio di Soal (MP3 GitHub, Nada Paranada, atau Ketukan Chrome)
       const audioBtn = document.getElementById("audio-btn");
       if (q.audioFile) {
+        audioBtn.innerText = "🔊 PUTAR AUDIO SOAL";
         audioBtn.style.display = "flex";
-        playQuestionAudio();
+        playCurrentSound();
+      } else if (q.type === "note_reading") {
+        audioBtn.innerText = "🔊 BUNYIKAN NADA";
+        audioBtn.style.display = "flex";
+        playCurrentSound();
+      } else if (q.type === "rhythm_ear") {
+        audioBtn.innerText = "🔊 PUTAR BUNYI KETUKAN";
+        audioBtn.style.display = "flex";
+        playCurrentSound();
       } else {
         audioBtn.style.display = "none";
       }
 
-      // Render Opsi Jawaban Acak Tanpa Huruf A/B/C/D
+      // 4. Render Opsi Jawaban Acak Tanpa Huruf A/B/C/D
       const container = document.getElementById("options-container");
       container.innerHTML = "";
 
@@ -1266,4 +1631,3 @@
   </script>
 </body>
 </html>
-
