@@ -303,7 +303,7 @@
 
     <div class="exam-banner">
       <div class="exam-title">SOAL SENI BUDAYA (SENI MUSIK)</div>
-      <div class="exam-sub">SUMATIF AKHIR KELAS 7 • HOTS & STEM • 60 MENIT</div>
+      <div class="exam-sub">SUMATIF AKHIR KELAS 7 • 50 SOAL • WAKTU 60 MENIT</div>
       <div class="cover-controls">
         <div class="teacher-tag">👨‍🏫 Guru Pengampu: PA ZU</div>
         <button type="button" class="bumper-btn" id="bumper-toggle-btn" onclick="toggleBumperMusic()">🔊 Musik Bumper</button>
@@ -734,12 +734,12 @@
       } catch (err) {}
     }
 
-    // DAFTAR 50 SOAL MODEL C4 / HOTS & STEM (SCIENCE, TECHNOLOGY, ENGINEERING, MATHEMATICS)
+    // DAFTAR 50 SOAL PENALARAN C4 / HOTS & STEM (BERSIH TANPA LABEL DI NASKAH SISWA)
     const BASE_QUESTIONS = [
-      // 1 (STEM - Technology & Mathematics)
+      // 1
       {
         "type": "text",
-        "question": "[STEM - Technology & Math] Sebuah kelompok ansambel mengatur metronome digital pada tempo 120 BPM. Jika tempo latihan kemudian diturunkan menjadi 60 BPM untuk melatih presisi ketukan yang sulit, bagaimana dampak matematis dan teknis yang terjadi pada jarak waktu antar-ketukan?",
+        "question": "Sebuah kelompok ansambel mengatur metronome digital pada tempo 120 BPM. Jika tempo latihan kemudian diturunkan menjadi 60 BPM untuk melatih presisi ketukan yang sulit, bagaimana dampak matematis dan teknis yang terjadi pada jarak waktu antar-ketukan?",
         "options": [
           "Jarak waktu antar-ketukan menjadi dua kali lebih lama (dari 0,5 detik menjadi 1 detik) sehingga kontrol ritmis lebih presisi",
           "Frekuensi nada yang dihasilkan pianika turun satu oktaf secara otomatis",
@@ -748,10 +748,10 @@
         ],
         "answer": "Jarak waktu antar-ketukan menjadi dua kali lebih lama (dari 0,5 detik menjadi 1 detik) sehingga kontrol ritmis lebih presisi"
       },
-      // 2 (HOTS C4 - Analisis Teknik Vokal & Akustik)
+      // 2
       {
         "type": "text",
-        "question": "[HOTS - Analisis] Saat menyanyikan lagu Mars SMPN Binaan Khusus Kota Dumai, kelompok paduan suara kelas 7 terdengar kompak dan nadanya tepat, tetapi pendengar di barisan belakang ruangan kesulitan memahami makna syair yang dinyanyikan. Berdasarkan evaluasi akustik dan teknik vokal, penyebab utama masalah tersebut adalah...",
+        "question": "Saat menyanyikan lagu Mars SMPN Binaan Khusus Kota Dumai, kelompok paduan suara kelas 7 terdengar kompak dan nadanya tepat, tetapi pendengar di barisan belakang ruangan kesulitan memahami makna syair yang dinyanyikan. Berdasarkan evaluasi akustik dan teknik vokal, penyebab utama masalah tersebut adalah...",
         "options": [
           "Lemahnya penguasaan artikulasi konsonan dan pembentukan huruf vokal sehingga gelombang kata tidak terproyeksi jelas",
           "Penggunaan tempo yang terlalu lambat di bawah 60 BPM sehingga energi suara habis",
@@ -760,10 +760,10 @@
         ],
         "answer": "Lemahnya penguasaan artikulasi konsonan dan pembentukan huruf vokal sehingga gelombang kata tidak terproyeksi jelas"
       },
-      // 3 (HOTS C4 - Sinkronisasi Kognitif & Motorik)
+      // 3
       {
         "type": "text",
-        "question": "[HOTS - Analisis] Dalam latihan ansambel, penghitungan angka \"1, 2, 3, 4\" yang diucapkan secara tegas sebelum lagu dimulai berfungsi sebagai sinyal sinkronisasi. Jika hitungannya tidak stabil (kadang cepat lalu melambat), dampak yang langsung terjadi pada penampilan kelompok adalah...",
+        "question": "Dalam latihan ansambel, penghitungan angka \"1, 2, 3, 4\" yang diucapkan secara tegas sebelum lagu dimulai berfungsi sebagai sinyal sinkronisasi. Jika hitungannya tidak stabil (kadang cepat lalu melambat), dampak yang langsung terjadi pada penampilan kelompok adalah...",
         "options": [
           "Terjadi pergeseran fase masuknya melodi dan akor antar-pemain sehingga harmoni terdengar berantakan",
           "Kualitas timbre suara pianika berubah menyerupai alat musik tiup logam",
@@ -772,10 +772,10 @@
         ],
         "answer": "Terjadi pergeseran fase masuknya melodi dan akor antar-pemain sehingga harmoni terdengar berantakan"
       },
-      // 4 (STEM - Mathematics & Technology)
+      // 4
       {
         "type": "text",
-        "question": "[STEM - Mathematics] Pada aplikasi metronome digital, parameter tempo tertulis 80 BPM (Beats Per Minute). Jika seorang siswa memainkan satu buah not penuh (4 ketuk) pada tempo tersebut, berapakah durasi waktu tepat siswa harus menahan tiupan pianikanya?",
+        "question": "Pada aplikasi metronome digital, parameter tempo tertulis 80 BPM (Beats Per Minute). Jika seorang siswa memainkan satu buah not penuh (4 ketuk) pada tempo tersebut, berapakah durasi waktu tepat siswa harus menahan tiupan pianikanya?",
         "options": [
           "3,0 detik",
           "2,0 detik",
@@ -788,10 +788,10 @@
       {
         "type": "dynamic_note"
       },
-      // 6 (STEM - Mathematics & Linguistik Ritmis)
+      // 6
       {
         "type": "text",
-        "question": "[STEM - Math & Ritme] Dalam latihan pemetaan ritme suku kata terhadap ketukan konstan (1 ketuk = 1 suku kata), siswa menepukkan nama \"A-na-ra\" dalam birama 4/4. Agar pola ritme satu birama 4/4 tersebut genap tanpa mengulang nama, simbol notasi yang harus ditambahkan setelah tepukan nama tersebut adalah...",
+        "question": "Dalam latihan pemetaan ritme suku kata terhadap ketukan konstan (1 ketuk = 1 suku kata), siswa menepukkan nama \"A-na-ra\" dalam birama 4/4. Agar pola ritme satu birama 4/4 tersebut genap tanpa mengulang nama, simbol notasi yang harus ditambahkan setelah tepukan nama tersebut adalah...",
         "options": [
           "1 buah tanda diam 1 ketuk (seperempat)",
           "1 buah tanda diam 2 ketuk (setengah)",
@@ -800,11 +800,11 @@
         ],
         "answer": "1 buah tanda diam 1 ketuk (seperempat)"
       },
-      // 7 (HOTS Audio - Analisis Birama)
+      // 7
       {
         "type": "audio",
         "audioFile": "soal7.mp3",
-        "question": "[HOTS - Analisis Audio] Dengarkan rangkaian bunyi not musik berikut dengan saksama! Jika setiap batas siklus ketukan berpola 4 hitungan, keseluruhan rangkaian bunyi yang Anda dengar terbagi menjadi berapa birama?",
+        "question": "Dengarkan rangkaian bunyi not musik berikut dengan saksama! Jika setiap batas siklus ketukan berpola 4 hitungan, keseluruhan rangkaian bunyi yang Anda dengar terbagi menjadi berapa birama?",
         "options": [
           "1 birama",
           "2 birama",
@@ -813,10 +813,10 @@
         ],
         "answer": "4 birama"
       },
-      // 8 (STEM - Mathematics Pecahan Nilai Not)
+      // 8
       {
         "type": "text",
-        "question": "[STEM - Mathematics] Sebuah partitur lagu menggunakan tanda birama 4/4. Pada birama ketiga tertulis satu buah not 2 ketuk diikuti dua buah not setengah ketuk. Secara matematis ($2 + \\frac{1}{2} + \\frac{1}{2} + x = 4$), simbol notasi $x$ yang harus ditambahkan di akhir birama agar memenuhi aturan 4/4 adalah...",
+        "question": "Sebuah partitur lagu menggunakan tanda birama 4/4. Pada birama ketiga tertulis satu buah not 2 ketuk diikuti dua buah not setengah ketuk. Secara matematis (2 + ½ + ½ + x = 4), simbol notasi x yang harus ditambahkan di akhir birama agar memenuhi aturan 4/4 adalah...",
         "options": [
           "Tanda diam 1 ketuk",
           "Not 2 ketuk",
@@ -825,10 +825,10 @@
         ],
         "answer": "Tanda diam 1 ketuk"
       },
-      // 9 (STEM - Mathematics Pecahan Nilai Not)
+      // 9
       {
         "type": "text",
-        "question": "[STEM - Mathematics] Pada birama kedua sebuah lagu bertanda birama 4/4, tertulis satu buah not setengah (2 ketuk) diikuti satu buah not seperempat (1 ketuk). Agar persamaan ketukan dalam satu birama genap bernilai 4 ketuk penuh, elemen notasi yang wajib ditambahkan pada ketukan terakhir adalah...",
+        "question": "Pada birama kedua sebuah lagu bertanda birama 4/4, tertulis satu buah not setengah (2 ketuk) diikuti satu buah not seperempat (1 ketuk). Agar persamaan ketukan dalam satu birama genap bernilai 4 ketuk penuh, elemen notasi yang wajib ditambahkan pada ketukan terakhir adalah...",
         "options": [
           "Satu buah not seperempat (1 ketuk) atau tanda diam seperempat",
           "Satu buah not penuh (4 ketuk) dan tanda diam seperempat ketuk",
@@ -837,10 +837,10 @@
         ],
         "answer": "Satu buah not seperempat (1 ketuk) atau tanda diam seperempat"
       },
-      // 10 (HOTS C4 - Analisis Makna & Frasering Syair)
+      // 10
       {
         "type": "text",
-        "question": "[HOTS - Analisis Syair] Perhatikan penggalan lirik Mars SMPN Binaan Khusus Kota Dumai: \"Semerbak mewangi di kota Dumai...\". Jika dianalisis dari alur kalimat dan makna visi sekolah, kelanjutan syair yang paling selaras secara musikal maupun pesan moral adalah...",
+        "question": "Perhatikan penggalan lirik Mars SMPN Binaan Khusus Kota Dumai: \"Semerbak mewangi di kota Dumai...\". Jika dianalisis dari alur kalimat dan makna visi sekolah, kelanjutan syair yang paling selaras secara musikal maupun pesan moral adalah...",
         "options": [
           "Mengharumkan nama bangsa Indonesia",
           "Menjadi Impian kota Dumai",
@@ -853,10 +853,10 @@
       {
         "type": "dynamic_note"
       },
-      // 12 (HOTS C4 - Analisis Anacrusis / Ketukan Gantung)
+      // 12
       {
         "type": "text",
-        "question": "[HOTS - Analisis Birama] Lagu kebangsaan \"Indonesia Raya\" menggunakan tanda birama 4/4 dan dimulai dengan ketukan gantung (anacrusis) pada suku kata \"In-do-ne-sia\". Jika dianalisis dari posisi aksen kuat birama berikutnya, suku kata \"NAH\" pada frasa \"Indonesia tanah airku\" jatuh tepat pada ketukan ke-...",
+        "question": "Lagu kebangsaan \"Indonesia Raya\" menggunakan tanda birama 4/4 dan dimulai dengan ketukan gantung (anacrusis) pada suku kata \"In-do-ne-sia\". Jika dianalisis dari posisi aksen kuat birama berikutnya, suku kata \"NAH\" pada frasa \"Indonesia tanah airku\" jatuh tepat pada ketukan ke-...",
         "options": [
           "Ketiga",
           "Keempat",
@@ -865,10 +865,10 @@
         ],
         "answer": "Keempat"
       },
-      // 13 (STEM - Science Neuromuskular & Kinestetik)
+      // 13
       {
         "type": "text",
-        "question": "[STEM - Science] Latihan koordinasi gerak berdiri, mengangkat kaki kanan dan kiri bergantian, serta menoleh sesuai tempo melibatkan kerja sistem saraf auditori dan motorik tubuh. Manfaat utama integrasi gerak terhadap pulsa tempo tersebut adalah...",
+        "question": "Latihan koordinasi gerak berdiri, mengangkat kaki kanan dan kiri bergantian, serta menoleh sesuai tempo melibatkan kerja sistem saraf auditori dan motorik tubuh. Manfaat utama integrasi gerak terhadap pulsa tempo tersebut adalah...",
         "options": [
           "Menyelaraskan respons motorik tubuh dengan keteraturan pulsa waktu (internalisasi tempo)",
           "Mengubah frekuensi resonansi pita suara agar mampu menjangkau nada bass",
@@ -877,10 +877,10 @@
         ],
         "answer": "Menyelaraskan respons motorik tubuh dengan keteraturan pulsa waktu (internalisasi tempo)"
       },
-      // 14 (STEM - Science Akustik Tubuh)
+      // 14
       {
         "type": "text",
-        "question": "[STEM - Science] Ketika bagian tubuh yang berbeda seperti telapak tangan, dada, dan paha ditepuk secara berpola, dihasilkan warna bunyi (timbre) dan tinggi-rendah getaran yang berbeda sebagai pengiring musik. Dalam kajian seni musik modern, teknik ini diklasifikasikan sebagai...",
+        "question": "Ketika bagian tubuh yang berbeda seperti telapak tangan, dada, dan paha ditepuk secara berpola, dihasilkan warna bunyi (timbre) dan tinggi-rendah getaran yang berbeda sebagai pengiring musik. Dalam kajian seni musik modern, teknik ini diklasifikasikan sebagai...",
         "options": [
           "Body percussion",
           "Akustik gelombang sinus",
@@ -893,10 +893,10 @@
       {
         "type": "dynamic_rhythm"
       },
-      // 16 (HOTS C4 - Analisis Koordinasi Ritmis Drumset)
+      // 16
       {
         "type": "text",
-        "question": "[HOTS - Analisis Ritme] Dalam pola dasar ketukan 4/4 pada simulasi drumset, ketukan ke-1 dan ke-3 merupakan aksen berat (downbeat) yang menopang fondasi bass dan hi-hat. Anggota tubuh yang harus digerakkan secara serempak pada hitungan 1 dan 3 tersebut adalah...",
+        "question": "Dalam pola dasar ketukan 4/4 pada simulasi drumset, ketukan ke-1 dan ke-3 merupakan aksen berat (downbeat) yang menopang fondasi bass dan hi-hat. Anggota tubuh yang harus digerakkan secara serempak pada hitungan 1 dan 3 tersebut adalah...",
         "options": [
           "Kaki kanan dan tangan kanan",
           "Kaki kanan dan tangan kiri",
@@ -905,10 +905,10 @@
         ],
         "answer": "Kaki kanan dan tangan kanan"
       },
-      // 17 (HOTS C4 - Analisis Backbeat Drumset)
+      // 17
       {
         "type": "text",
-        "question": "[HOTS - Analisis Ritme] Pada pola ritme standar 4/4, hitungan ke-2 dan ke-4 berfungsi sebagai aksen pantul (backbeat) yang menggabungkan bunyi hi-hat dan snare drum. Koordinasi anggota tubuh yang tepat pada hitungan 2 dan 4 adalah...",
+        "question": "Pada pola ritme standar 4/4, hitungan ke-2 dan ke-4 berfungsi sebagai aksen pantul (backbeat) yang menggabungkan bunyi hi-hat dan snare drum. Koordinasi anggota tubuh yang tepat pada hitungan 2 dan 4 adalah...",
         "options": [
           "Tangan kanan dan tangan kiri",
           "Kaki kiri dan tangan kiri",
@@ -921,10 +921,10 @@
       {
         "type": "dynamic_rhythm"
       },
-      // 19 (HOTS C4 - Evaluasi Fungsi Instrumen dalam Ansambel)
+      // 19
       {
         "type": "text",
-        "question": "[HOTS - Evaluasi] Apabila dalam pementasan ansambel lagu \"Ibu Kita Kartini\" pemain drumset tiba-tiba berhenti bermain di tengah lagu, masalah musikal paling krusial yang langsung dirasakan oleh pemain melodi dan penyanyi adalah...",
+        "question": "Apabila dalam pementasan ansambel lagu \"Ibu Kita Kartini\" pemain drumset tiba-tiba berhenti bermain di tengah lagu, masalah musikal paling krusial yang langsung dirasakan oleh pemain melodi dan penyanyi adalah...",
         "options": [
           "Hilangnya acuan tempo utama dan fondasi ritmik sehingga antarpemain rentan saling mendahului",
           "Hilangnya nada dasar melodi utama lagu sehingga lirik tidak bisa dinyanyikan",
@@ -933,10 +933,10 @@
         ],
         "answer": "Hilangnya acuan tempo utama dan fondasi ritmik sehingga antarpemain rentan saling mendahului"
       },
-      // 20 (STEM - Technology Produksi Audio)
+      // 20
       {
         "type": "text",
-        "question": "[STEM - Technology] Dalam produksi rekaman audio digital, guru menyiapkan berkas musik \"Minus One\" untuk evaluasi praktik menyanyi siswa. Secara teknis pemrosesan jalur audio (audio track), karakteristik utama berkas Minus One adalah...",
+        "question": "Dalam produksi rekaman audio digital, guru menyiapkan berkas musik \"Minus One\" untuk evaluasi praktik menyanyi siswa. Secara teknis pemrosesan jalur audio (audio track), karakteristik utama berkas Minus One adalah...",
         "options": [
           "Jalur instrumen pengiring tetap utuh, sedangkan jalur vokal utama (lead vocal) dihilangkan",
           "Semua jalur instrumen musik dihapus dan hanya menyisakan rekaman suara penyanyi",
@@ -945,10 +945,10 @@
         ],
         "answer": "Jalur instrumen pengiring tetap utuh, sedangkan jalur vokal utama (lead vocal) dihilangkan"
       },
-      // 21 (HOTS C4 - Analisis Konteks Sejarah & Karakter Lagu)
+      // 21
       {
         "type": "text",
-        "question": "[HOTS - Analisis Karya] Lagu \"Ibu Kita Kartini\" memiliki karakter melodi yang anggun dengan tempo sedang (Andante) sebagai penghormatan atas emansipasi perempuan Indonesia. Komponis nasional yang menciptakan lagu tersebut sekaligus pencipta lagu kebangsaan Indonesia Raya adalah...",
+        "question": "Lagu \"Ibu Kita Kartini\" memiliki karakter melodi yang anggun dengan tempo sedang (Andante) sebagai penghormatan atas emansipasi perempuan Indonesia. Komponis nasional yang menciptakan lagu tersebut sekaligus pencipta lagu kebangsaan Indonesia Raya adalah...",
         "options": [
           "W.R. Soepratman",
           "C. Simanjuntak",
@@ -957,10 +957,10 @@
         ],
         "answer": "W.R. Soepratman"
       },
-      // 22 (STEM - Mathematics & Engineering Akor C Mayor)
+      // 22
       {
         "type": "text",
-        "question": "[STEM - Math & Harmoni] Akor C Mayor dibentuk dari susunan interval nada ke-1, ke-3, dan ke-5 pada tangga nada C Mayor (C - E - G). Saat latihan ansambel pianika, bunyi terdengar sumbang karena Andi menekan C, Budi menekan F, dan Citra menekan G. Tindakan koreksi yang tepat adalah...",
+        "question": "Akor C Mayor dibentuk dari susunan interval nada ke-1, ke-3, dan ke-5 pada tangga nada C Mayor (C - E - G). Saat latihan ansambel pianika, bunyi terdengar sumbang karena Andi menekan C, Budi menekan F, dan Citra menekan G. Tindakan koreksi yang tepat adalah...",
         "options": [
           "Budi harus memindahkan jarinya dari tuts F ke tuts E",
           "Andi harus memindahkan jarinya dari tuts C ke tuts D",
@@ -969,10 +969,10 @@
         ],
         "answer": "Budi harus memindahkan jarinya dari tuts F ke tuts E"
       },
-      // 23 (STEM - Mathematics & Engineering Akor F Mayor)
+      // 23
       {
         "type": "text",
-        "question": "[STEM - Math & Harmoni] Kelompok 2 bertugas membunyikan akor F Mayor (tersusun atas nada F - A - C) pada birama kedua. Namun bunyi terdengar janggal karena Andi menekan tuts C, Budi menekan tuts F, dan Citra menekan tuts G. Perbaikan nada yang harus dilakukan agar selaras adalah...",
+        "question": "Kelompok 2 bertugas membunyikan akor F Mayor (tersusun atas nada F - A - C) pada birama kedua. Namun bunyi terdengar janggal karena Andi menekan tuts C, Budi menekan tuts F, dan Citra menekan tuts G. Perbaikan nada yang harus dilakukan agar selaras adalah...",
         "options": [
           "Citra menekan tuts pianika nada A",
           "Budi menekan tuts pianika nada B",
@@ -981,10 +981,10 @@
         ],
         "answer": "Citra menekan tuts pianika nada A"
       },
-      // 24 (STEM - Mathematics & Engineering Akor G Mayor)
+      // 24
       {
         "type": "text",
-        "question": "[STEM - Math & Harmoni] Kelompok 3 membunyikan akor G Mayor (tersusun atas triad G - B - D), namun terdengar disonan karena Andi menekan B, Budi menekan A, dan Citra menekan G. Berdasarkan rumus interval triad Mayor (2 + 1½ laras), perbaikan penjarian yang tepat adalah...",
+        "question": "Kelompok 3 membunyikan akor G Mayor (tersusun atas triad G - B - D), namun terdengar disonan karena Andi menekan B, Budi menekan A, dan Citra menekan G. Berdasarkan rumus interval triad Mayor (2 + 1½ laras), perbaikan penjarian yang tepat adalah...",
         "options": [
           "Budi memindahkan jari ke nada D",
           "Citra memindahkan jari ke nada C",
@@ -993,11 +993,11 @@
         ],
         "answer": "Budi memindahkan jari ke nada D"
       },
-      // 25 (HOTS Audio - Analisis Letak Birama)
+      // 25
       {
         "type": "audio",
         "audioFile": "soal7.mp3",
-        "question": "[HOTS - Analisis Audio] Dengarkan kembali cuplikan ritme berikut! Pola yang terdiri dari 1 buah not bernilai 3 ketuk diikuti 1 ketuk tanda diam ditemukan tepat pada birama ke-...",
+        "question": "Dengarkan kembali cuplikan ritme berikut! Pola yang terdiri dari 1 buah not bernilai 3 ketuk diikuti 1 ketuk tanda diam ditemukan tepat pada birama ke-...",
         "options": [
           "1",
           "2",
@@ -1006,10 +1006,10 @@
         ],
         "answer": "1"
       },
-      // 26 (STEM - Science & Engineering Fisika Bambu Angklung)
+      // 26
       {
         "type": "text",
-        "question": "[STEM - Science & Engineering] Tabung bambu pada angklung dirancang dengan panjang dan diameter rongga berbeda untuk menghasilkan frekuensi nada tertentu. Secara mekanika bunyi, getaran udara di dalam tabung resonansi bambu tersebut dibangkitkan dengan cara...",
+        "question": "Tabung bambu pada angklung dirancang dengan panjang dan diameter rongga berbeda untuk menghasilkan frekuensi nada tertentu. Secara mekanika bunyi, getaran udara di dalam tabung resonansi bambu tersebut dibangkitkan dengan cara...",
         "options": [
           "Digetarkan",
           "Dipetik",
@@ -1018,10 +1018,10 @@
         ],
         "answer": "Digetarkan"
       },
-      // 27 (STEM - Science Fisika Gelombang Bunyi vs Noise)
+      // 27
       {
         "type": "text",
-        "question": "[STEM - Science] Dalam fisika akustik, bunyi bising (noise) memiliki gelombang yang tidak beraturan, sedangkan musik memiliki frekuensi teratur dan terorganisasi. Berdasarkan analisis tersebut, definisi musik yang paling tepat adalah...",
+        "question": "Dalam fisika akustik, bunyi bising (noise) memiliki gelombang yang tidak beraturan, sedangkan musik memiliki frekuensi teratur dan terorganisasi. Berdasarkan analisis tersebut, definisi musik yang paling tepat adalah...",
         "options": [
           "Kumpulan suara atau bunyi yang diatur sedemikian rupa sehingga memiliki irama, lagu, dan keharmonisan",
           "Gerakan tubuh yang dilakukan secara berulang sesuai dengan alur cerita",
@@ -1030,10 +1030,10 @@
         ],
         "answer": "Kumpulan suara atau bunyi yang diatur sedemikian rupa sehingga memiliki irama, lagu, dan keharmonisan"
       },
-      // 28 (STEM - Science Frekuensi & Melodi)
+      // 28
       {
         "type": "text",
-        "question": "[STEM - Science] Ketika seorang pemain pianika menekan rangkaian nada dengan frekuensi berbeda secara berurutan dari rendah ke tinggi maupun sebaliknya membentuk alur lagu yang dapat dinyanyikan, unsur musik yang terbentuk adalah...",
+        "question": "Ketika seorang pemain pianika menekan rangkaian nada dengan frekuensi berbeda secara berurutan dari rendah ke tinggi maupun sebaliknya membentuk alur lagu yang dapat dinyanyikan, unsur musik yang terbentuk adalah...",
         "options": [
           "Melodi",
           "Irama / Ritme",
@@ -1042,10 +1042,10 @@
         ],
         "answer": "Melodi"
       },
-      // 29 (STEM - Mathematics Durasi & Ritme)
+      // 29
       {
         "type": "text",
-        "question": "[STEM - Mathematics] Jika sebuah lagu memiliki pola panjang-pendek bunyi yang terukur dalam satuan ketukan dan birama, meskipun dimainkan hanya dengan satu nada datar (monoton), unsur musikal yang tetap dapat dikenali pendengar adalah...",
+        "question": "Jika sebuah lagu memiliki pola panjang-pendek bunyi yang terukur dalam satuan ketukan dan birama, meskipun dimainkan hanya dengan satu nada datar (monoton), unsur musikal yang tetap dapat dikenali pendengar adalah...",
         "options": [
           "Ritme",
           "Timbre",
@@ -1054,10 +1054,10 @@
         ],
         "answer": "Ritme"
       },
-      // 30 (STEM - Science Superposisi Gelombang / Harmoni)
+      // 30
       {
         "type": "text",
-        "question": "[STEM - Science] Secara fisika, ketika tiga gelombang suara dengan perbandingan frekuensi konsonan dibunyikan serentak, terjadi perpaduan gelombang yang terdengar selaras dan penuh. Dalam teori musik, paduan dua nada atau lebih yang dibunyikan bersamaan disebut...",
+        "question": "Secara fisika, ketika tiga gelombang suara dengan perbandingan frekuensi konsonan dibunyikan serentak, terjadi perpaduan gelombang yang terdengar selaras dan penuh. Dalam teori musik, paduan dua nada atau lebih yang dibunyikan bersamaan disebut...",
         "options": [
           "Akor",
           "Vokal",
@@ -1066,10 +1066,10 @@
         ],
         "answer": "Akor"
       },
-      // 31 (STEM - Science Amplitudo Gelombang Bunyi)
+      // 31
       {
         "type": "text",
-        "question": "[STEM - Science] Dalam gelombang bunyi, besar kecilnya amplitudo (simpangan getar) menentukan kuat lemahnya intensitas bunyi dalam satuan desibel (dB). Dalam istilah seni musik, pengaturan keras lembutnya suara tersebut dinamakan...",
+        "question": "Dalam gelombang bunyi, besar kecilnya amplitudo (simpangan getar) menentukan kuat lemahnya intensitas bunyi dalam satuan desibel (dB). Dalam istilah seni musik, pengaturan keras lembutnya suara tersebut dinamakan...",
         "options": [
           "Dinamika",
           "Tempo",
@@ -1078,10 +1078,10 @@
         ],
         "answer": "Dinamika"
       },
-      // 32 (STEM - Science Spektrum Harmonik / Timbre)
+      // 32
       {
         "type": "text",
-        "question": "[STEM - Science] Meskipun pianika dan biola sama-sama membunyikan nada A4 pada frekuensi dasar yang persis sama yaitu 440 Hz, telinga manusia tetap dapat membedakan sumber bunyinya karena perbedaan bentuk gelombang harmonik. Karakteristik pembeda warna bunyi ini disebut...",
+        "question": "Meskipun pianika dan biola sama-sama membunyikan nada A4 pada frekuensi dasar yang persis sama yaitu 440 Hz, telinga manusia tetap dapat membedakan sumber bunyinya karena perbedaan bentuk gelombang harmonik. Karakteristik pembeda warna bunyi ini disebut...",
         "options": [
           "Timbre",
           "Melodi",
@@ -1090,10 +1090,10 @@
         ],
         "answer": "Timbre"
       },
-      // 33 (HOTS C4 - Analisis Klasifikasi Fungsi Instrumen)
+      // 33
       {
         "type": "text",
-        "question": "[HOTS - Analisis] Dalam sebuah ansambel sekolah yang terdiri dari pianika, gitar pengiring, dan cajon, pianika memiliki bilah nada teratur yang mampu membawakan tema utama lagu dari awal hingga akhir. Berdasarkan fungsinya, pianika termasuk kategori alat musik...",
+        "question": "Dalam sebuah ansambel sekolah yang terdiri dari pianika, gitar pengiring, dan cajon, pianika memiliki bilah nada teratur yang mampu membawakan tema utama lagu dari awal hingga akhir. Berdasarkan fungsinya, pianika termasuk kategori alat musik...",
         "options": [
           "Melodis",
           "Harmonis",
@@ -1102,10 +1102,10 @@
         ],
         "answer": "Melodis"
       },
-      // 34 (HOTS C4 - Analisis Klasifikasi Fungsi Instrumen)
+      // 34
       {
         "type": "text",
-        "question": "[HOTS - Analisis] Instrumen seperti marakas, tamborin, dan snare drum tidak memiliki susunan tangga nada Do-Re-Mi, namun keberadaannya sangat vital dalam mengunci ketukan dan dinamika gerak lagu. Kelompok instrumen ini berfungsi sebagai alat musik...",
+        "question": "Instrumen seperti marakas, tamborin, dan snare drum tidak memiliki susunan tangga nada Do-Re-Mi, namun keberadaannya sangat vital dalam mengunci ketukan dan dinamika gerak lagu. Kelompok instrumen ini berfungsi sebagai alat musik...",
         "options": [
           "Ritmis",
           "Harmonis",
@@ -1114,10 +1114,10 @@
         ],
         "answer": "Ritmis"
       },
-      // 35 (HOTS C4 - Evaluasi Etika & Psikologi Pertunjukan)
+      // 35
       {
         "type": "text",
-        "question": "[HOTS - Evaluasi] Saat gladi bersih ansambel, seorang anggota kelompok mengalami demam panggung sehingga salah menekan tuts pianika. Dampak negatif jika teman sekelompoknya menertawakan di depan kelas serta tindakan solutif yang paling tepat adalah...",
+        "question": "Saat gladi bersih ansambel, seorang anggota kelompok mengalami demam panggung sehingga salah menekan tuts pianika. Dampak negatif jika teman sekelompoknya menertawakan di depan kelas serta tindakan solutif yang paling tepat adalah...",
         "options": [
           "Menurunkan kepercayaan diri yang memicu kesalahan berulang; solusinya tidak mengejek dan memberi dukungan perbaikan",
           "Membuat suasana kelas menjadi santai; solusinya menyuruh teman tersebut keluar dari kelompok",
@@ -1126,10 +1126,10 @@
         ],
         "answer": "Menurunkan kepercayaan diri yang memicu kesalahan berulang; solusinya tidak mengejek dan memberi dukungan perbaikan"
       },
-      // 36 (STEM - Science Fisiologi Pernapasan & Sikap Bernyanyi)
+      // 36
       {
         "type": "text",
-        "question": "[STEM - Science] Saat menyanyikan lagu kebangsaan \"Indonesia Raya\", sikap berdiri tegak tidak hanya mencerminkan penghormatan nasionalisme, tetapi secara anatomi juga meluruskan jalur trakea dan membuka ruang paru-paru secara optimal. Sikap yang wajib diterapkan adalah...",
+        "question": "Saat menyanyikan lagu kebangsaan \"Indonesia Raya\", sikap berdiri tegak tidak hanya mencerminkan penghormatan nasionalisme, tetapi secara anatomi juga meluruskan jalur trakea dan membuka ruang paru-paru secara optimal. Sikap yang wajib diterapkan adalah...",
         "options": [
           "Berdiri tegak, khidmat, dan penuh rasa hormat",
           "Berdiri santai sambil berbicara dengan teman di samping",
@@ -1138,10 +1138,10 @@
         ],
         "answer": "Berdiri tegak, khidmat, dan penuh rasa hormat"
       },
-      // 37 (STEM - Science Fisiologi Otot Pernapasan)
+      // 37
       {
         "type": "text",
-        "question": "[STEM - Science] Seorang penyanyi perlu menahan nada panjang 4 ketuk tanpa terengah-engah. Secara fisiologis, teknik pernapasan yang memungkinkan rongga dada mengembang maksimal ke bawah dan mengatur tekanan udara keluar secara stabil menggunakan sekat rongga badan adalah pernapasan...",
+        "question": "Seorang penyanyi perlu menahan nada panjang 4 ketuk tanpa terengah-engah. Secara fisiologis, teknik pernapasan yang memungkinkan rongga dada mengembang maksimal ke bawah dan mengatur tekanan udara keluar secara stabil menggunakan sekat rongga badan adalah pernapasan...",
         "options": [
           "Diafragma",
           "Dada atas (klavikula)",
@@ -1150,10 +1150,10 @@
         ],
         "answer": "Diafragma"
       },
-      // 38 (HOTS C4 - Analisis Elemen Teknik Vokal)
+      // 38
       {
         "type": "text",
-        "question": "[HOTS - Analisis] Ketika seorang vokalis menyanyikan lagu bertempo cepat, sering kali huruf konsonan akhir seperti \"t\", \"k\", dan \"s\" hilang sehingga pendengar salah menangkap arti kata. Elemen teknik vokal yang harus dilatih secara khusus untuk mengatasi masalah ini adalah...",
+        "question": "Ketika seorang vokalis menyanyikan lagu bertempo cepat, sering kali huruf konsonan akhir seperti \"t\", \"k\", dan \"s\" hilang sehingga pendengar salah menangkap arti kata. Elemen teknik vokal yang harus dilatih secara khusus untuk mengatasi masalah ini adalah...",
         "options": [
           "Artikulasi",
           "Resonansi",
@@ -1162,10 +1162,10 @@
         ],
         "answer": "Artikulasi"
       },
-      // 39 (STEM - Science Akurasi Frekuensi Vokal)
+      // 39
       {
         "type": "text",
-        "question": "[STEM - Science] Ketika instrumen pengiring membunyikan nada C5 (523,25 Hz), penyanyi yang terlatih mampu menggetarkan pita suaranya pada frekuensi yang tepat sama tanpa meleset lebih rendah (flat) atau lebih tinggi (sharp). Kemampuan ketepatan membidik frekuensi nada ini disebut...",
+        "question": "Ketika instrumen pengiring membunyikan nada C5 (523,25 Hz), penyanyi yang terlatih mampu menggetarkan pita suaranya pada frekuensi yang tepat sama tanpa meleset lebih rendah (flat) atau lebih tinggi (sharp). Kemampuan ketepatan membidik frekuensi nada ini disebut...",
         "options": [
           "Intonasi",
           "Ambitus",
@@ -1174,10 +1174,10 @@
         ],
         "answer": "Intonasi"
       },
-      // 40 (HOTS C4 - Analisis Historiografi Lagu Sekolah)
+      // 40
       {
         "type": "text",
-        "question": "[HOTS - Analisis Karya] Sebagai identitas musikal sekolah unggulan di Kota Dumai, lagu Mars SMPN Binaan Khusus Kota Dumai diciptakan pada dekade awal 2000-an oleh guru seni budaya sekolah tersebut. Pencipta dan tahun penciptaan lagu mars tersebut adalah...",
+        "question": "Sebagai identitas musikal sekolah unggulan di Kota Dumai, lagu Mars SMPN Binaan Khusus Kota Dumai diciptakan pada dekade awal 2000-an oleh guru seni budaya sekolah tersebut. Pencipta dan tahun penciptaan lagu mars tersebut adalah...",
         "options": [
           "Zulkarnaen, 2005",
           "Zulkifli, 2000",
@@ -1186,10 +1186,10 @@
         ],
         "answer": "Zulkarnaen, 2005"
       },
-      // 41 (HOTS C4 - Analisis Tanda Mula / Key Signature)
+      // 41
       {
         "type": "text",
-        "question": "[HOTS - Analisis Partitur] Saat membaca partitur lagu \"Hymne Guru\", seorang siswa mengamati bahwa di sebelah kanan kunci G tidak terdapat satupun tanda mula kres (#) maupun mol (b). Kesimpulan analitis yang tepat mengenai sistem tangga nada lagu tersebut adalah...",
+        "question": "Saat membaca partitur lagu \"Hymne Guru\", seorang siswa mengamati bahwa di sebelah kanan kunci G tidak terdapat satupun tanda mula kres (#) maupun mol (b). Kesimpulan analitis yang tepat mengenai sistem tangga nada lagu tersebut adalah...",
         "options": [
           "Lagu dimainkan pada tangga nada natural C Mayor (Do = C)",
           "Lagu dimainkan pada tangga nada F Mayor (Do = F) dengan 1 mol",
@@ -1198,10 +1198,10 @@
         ],
         "answer": "Lagu dimainkan pada tangga nada natural C Mayor (Do = C)"
       },
-      // 42 (HOTS Audio Options - Klasifikasi Genre & Karakter Lagu)
+      // 42
       {
         "type": "audio_options",
-        "question": "[HOTS - Analisis Audio Komparatif] Dengarkan dan bandingkan karakter melodi serta tema keempat cuplikan audio berikut! Manakah audio yang merupakan Lagu Wajib Nasional Indonesia?",
+        "question": "Dengarkan dan bandingkan karakter melodi serta tema keempat cuplikan audio berikut! Manakah audio yang merupakan Lagu Wajib Nasional Indonesia?",
         "options": [
           "lagu_pilihan1.mp3",
           "lagu_pilihan2.mp3",
@@ -1210,10 +1210,10 @@
         ],
         "answer": "lagu_pilihan4.mp3"
       },
-      // 43 (STEM - Engineering Tata Letak Tuts Pianika)
+      // 43
       {
         "type": "text",
-        "question": "[STEM - Engineering] Susunan bilah tuts pianika dirancang mengikuti pola matematis tangga nada diatonis natural. Apabila partitur lagu menggunakan tangga nada dasar C Mayor tanpa tanda aksidental, maka hampir seluruh melodi dimainkan dengan menekan...",
+        "question": "Susunan bilah tuts pianika dirancang mengikuti pola matematis tangga nada diatonis natural. Apabila partitur lagu menggunakan tangga nada dasar C Mayor tanpa tanda aksidental, maka hampir seluruh melodi dimainkan dengan menekan...",
         "options": [
           "Tuts-tuts putih (C - D - E - F - G - A - B)",
           "Tuts hitam pada setiap nada F dan C",
@@ -1222,10 +1222,10 @@
         ],
         "answer": "Tuts-tuts putih (C - D - E - F - G - A - B)"
       },
-      // 44 (STEM - Science & Engineering Kromatis Setengah Laras)
+      // 44
       {
         "type": "text",
-        "question": "[STEM - Science & Engineering] Pada bagian intro partitur yang bertangga nada C Mayor, muncul tanda kromatis sementara berupa nada \"AS\" dan \"DIS/ES\" untuk memperkaya warna harmoni. Secara konstruksi tuts pianika, nada kromatis yang berjarak setengah laras tersebut dimainkan pada...",
+        "question": "Pada bagian intro partitur yang bertangga nada C Mayor, muncul tanda kromatis sementara berupa nada \"AS\" dan \"DIS/ES\" untuk memperkaya warna harmoni. Secara konstruksi tuts pianika, nada kromatis yang berjarak setengah laras tersebut dimainkan pada...",
         "options": [
           "Tuts hitam (pergeseran setengah laras dari tuts putih di sebelahnya)",
           "Tuts putih paling ujung kiri sebagai nada dasar",
@@ -1234,10 +1234,10 @@
         ],
         "answer": "Tuts hitam (pergeseran setengah laras dari tuts putih di sebelahnya)"
       },
-      // 45 (STEM - Mathematics Hitungan Masuk Melodi)
+      // 45
       {
         "type": "text",
-        "question": "[STEM - Mathematics] Perhatikan partitur lagu \"Hymne Guru\" pada syair awal \"Ter-pu-ji-lah wa-hai eng-kau...\". Di awal birama pertama tertulis tanda diam setengah (bernilai 2 ketuk) sebelum not pertama melodi dibunyikan. Berdasarkan perhitungan ketukan 4/4, melodi masuk tepat pada hitungan ke-...",
+        "question": "Perhatikan partitur lagu \"Hymne Guru\" pada syair awal \"Ter-pu-ji-lah wa-hai eng-kau...\". Di awal birama pertama tertulis tanda diam setengah (bernilai 2 ketuk) sebelum not pertama melodi dibunyikan. Berdasarkan perhitungan ketukan 4/4, melodi masuk tepat pada hitungan ke-...",
         "options": [
           "3 (setelah melewati 2 ketukan diam di awal birama)",
           "1 (langsung berbunyi di awal ketukan pertama)",
@@ -1246,10 +1246,10 @@
         ],
         "answer": "3 (setelah melewati 2 ketukan diam di awal birama)"
       },
-      // 46 (STEM - Mathematics Konversi Simbol Notasi)
+      // 46
       {
         "type": "text",
-        "question": "[STEM - Mathematics] Pada partitur pengiring ansambel birama 4/4, tertulis simbol not penuh (berbentuk bulat kosong tanpa tangkai dan bendera). Jika pemain pianika harus mempertahankan gelombang bunyi sesuai nilai matematis simbol tersebut, maka tuts harus ditahan selama...",
+        "question": "Pada partitur pengiring ansambel birama 4/4, tertulis simbol not penuh (berbentuk bulat kosong tanpa tangkai dan bendera). Jika pemain pianika harus mempertahankan gelombang bunyi sesuai nilai matematis simbol tersebut, maka tuts harus ditahan selama...",
         "options": [
           "4 ketukan penuh dalam satu birama",
           "1 ketukan pendek lalu dilepas",
@@ -1258,10 +1258,10 @@
         ],
         "answer": "4 ketukan penuh dalam satu birama"
       },
-      // 47 (STEM - Engineering Penjarian Tuts Kromatis FIS)
+      // 47
       {
         "type": "text",
-        "question": "[STEM - Engineering] Pada bagian akhir partitur (syair \"...pe-ngab-di-an-mu\") terdapat tanda aksidental kres sementara \"FIS\" ($F\\sharp$) yang menaikkan frekuensi nada F sebesar setengah laras. Posisi penjarian yang akurat pada papan tuts pianika adalah...",
+        "question": "Pada bagian akhir partitur (syair \"...pe-ngab-di-an-mu\") terdapat tanda aksidental kres sementara \"FIS\" (F#) yang menaikkan frekuensi nada F sebesar setengah laras. Posisi penjarian yang akurat pada papan tuts pianika adalah...",
         "options": [
           "Menekan tuts hitam di sebelah kanan tuts putih F",
           "Menekan tuts putih G di sebelahnya",
@@ -1270,10 +1270,10 @@
         ],
         "answer": "Menekan tuts hitam di sebelah kanan tuts putih F"
       },
-      // 48 (STEM - Mathematics & Harmoni Triad)
+      // 48
       {
         "type": "text",
-        "question": "[STEM - Math & Harmoni] Dalam pembagian jalur suara ansambel 4 kelompok, Kelompok 1 meniup nada C, Kelompok 2 meniup nada E, dan Kelompok 3 meniup nada G pada birama yang sama. Berdasarkan struktur interval terts mayor (C-E) dan kuint murni (C-G), paduan serentak tersebut membentuk akor...",
+        "question": "Dalam pembagian jalur suara ansambel 4 kelompok, Kelompok 1 meniup nada C, Kelompok 2 meniup nada E, dan Kelompok 3 meniup nada G pada birama yang sama. Berdasarkan struktur interval terts mayor (C-E) dan kuint murni (C-G), paduan serentak tersebut membentuk akor...",
         "options": [
           "C Mayor",
           "F Mayor",
@@ -1282,10 +1282,10 @@
         ],
         "answer": "C Mayor"
       },
-      // 49 (STEM - Science Dinamika Fluida Udara Pianika)
+      // 49
       {
         "type": "text",
-        "question": "[STEM - Science] Pianika menghasilkan bunyi melalui getaran lidah logam (free reed) yang digerakkan oleh tekanan aliran udara tiupan. Agar bunyi not setengah (2 ketuk) dan not penuh (4 ketuk) terdengar halus tanpa fluktuasi nada (fals), teknik aliran udara yang harus diterapkan adalah...",
+        "question": "Pianika menghasilkan bunyi melalui getaran lidah logam (free reed) yang digerakkan oleh tekanan aliran udara tiupan. Agar bunyi not setengah (2 ketuk) dan not penuh (4 ketuk) terdengar halus tanpa fluktuasi nada (fals), teknik aliran udara yang harus diterapkan adalah...",
         "options": [
           "Meniup dengan tekanan dan aliran udara yang stabil serta konstan",
           "Menekan tuts pianika sekuat tenaga tanpa meniup selang peniup",
@@ -1294,11 +1294,11 @@
         ],
         "answer": "Meniup dengan tekanan dan aliran udara yang stabil serta konstan"
       },
-      // 50 (HOTS Visual - Analisis Simbol Nilai Notasi Gambar)
+      // 50
       {
         "type": "image",
         "imageFile": "soal50.jpg",
-        "question": "[HOTS - Analisis Visual Partitur] Amatilah struktur kepala, tangkai, dan bendera pada keempat simbol notasi di gambar berikut! Simbol notasi yang secara matematis bernilai setengah ($\\frac{1}{2}$) ketuk ditunjukkan oleh...",
+        "question": "Amatilah struktur kepala, tangkai, dan bendera pada keempat simbol notasi di gambar berikut! Simbol notasi yang secara matematis bernilai setengah (½) ketuk ditunjukkan oleh...",
         "options": [
           "posisi B",
           "posisi D",
