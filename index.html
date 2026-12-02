@@ -1669,21 +1669,7 @@
         statusElem.innerText = "❌ Gagal mengirim nilai. Periksa koneksi internet.";
         statusElem.style.color = "#ef4444";
       });
-    }<!-- 2. LETAKKAN SCRIPT PENGUNCI TEPAT DI ATAS </body> -->
-  <script>
-    function cekWaktuKunci() {
-      const sekarang = new Date();
-      // Target kunci: 2 Desember 2026 pukul 21:00:00 (Bulan 11 = Desember)
-      const waktuKunci = new Date(2026, 11, 2, 21, 0, 0); 
-
-      if (sekarang >= waktuKunci) {
-        document.getElementById('layar-kunci').style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-      }
     }
-
-    cekWaktuKunci();
-    setInterval(cekWaktuKunci, 1000);
   </script>
 </body>
 </html>
